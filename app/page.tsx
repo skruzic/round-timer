@@ -1,15 +1,17 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
+import { useTheme } from "next-themes";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from "@/components/ui/card";
-import { Play, Pause, Square, Maximize, Minimize, RotateCcw } from "lucide-react";
+import { Play, Pause, Square, Maximize, Minimize, RotateCcw, Moon, Sun } from "lucide-react";
 
 type TimerStatus = "idle" | "work" | "rest" | "finished";
 
 export default function TimerApp() {
+  const { theme, setTheme } = useTheme();
   // Configuration State
   const [rounds, setRounds] = useState(3);
   const [workMinutes, setWorkMinutes] = useState(0);
@@ -190,6 +192,17 @@ export default function TimerApp() {
   if (status === "idle") {
     return (
       <div className="min-h-screen flex items-center justify-center bg-zinc-50 dark:bg-zinc-950 p-4">
+        <div className="absolute top-4 right-4">
+          <Button
+            variant="ghost"
+            size="icon"
+            onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+          >
+            <Sun className="h-6 w-6 rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
+            <Moon className="absolute h-6 w-6 rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
+            <span className="sr-only">Toggle theme</span>
+          </Button>
+        </div>
         <Card className="w-full max-w-md">
           <CardHeader>
             <CardTitle className="text-2xl text-center">Bridge Timer Setup</CardTitle>
@@ -279,7 +292,16 @@ export default function TimerApp() {
       status === "rest" ? "bg-red-50 dark:bg-red-950/30" : 
       "bg-zinc-50 dark:bg-zinc-950"
     }`}>
-      <div className="absolute top-4 right-4 z-50">
+      <div className="absolute top-4 right-4 z-50 flex gap-2">
+        <Button
+          variant="ghost"
+          size="icon"
+          onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+        >
+          <Sun className="h-6 w-6 rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
+          <Moon className="absolute h-6 w-6 rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
+          <span className="sr-only">Toggle theme</span>
+        </Button>
         <Button variant="ghost" size="icon" onClick={toggleFullscreen}>
           {isFullscreen ? <Minimize className="h-6 w-6" /> : <Maximize className="h-6 w-6" />}
         </Button>
