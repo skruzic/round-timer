@@ -14,8 +14,7 @@ export default function TimerApp() {
   const { theme, setTheme } = useTheme();
   // Configuration State
   const [rounds, setRounds] = useState(3);
-  const [workMinutes, setWorkMinutes] = useState(0);
-  const [workSeconds, setWorkSeconds] = useState(30);
+  const [boardsPerRound, setBoardsPerRound] = useState(2);
   const [restMinutes, setRestMinutes] = useState(0);
   const [restSeconds, setRestSeconds] = useState(10);
 
@@ -100,7 +99,7 @@ export default function TimerApp() {
       playAlarm(1);
       setStatus("work");
       setCurrentRound(1);
-      const totalWorkSeconds = workMinutes * 60 + workSeconds;
+      const totalWorkSeconds = Math.floor(boardsPerRound * 7.5 * 60);
       setTimeLeft(totalWorkSeconds);
       endTimeRef.current = Date.now() + totalWorkSeconds * 1000;
     } else {
@@ -159,7 +158,7 @@ export default function TimerApp() {
       // Switch to work, next round
       setStatus("work");
       setCurrentRound((prev) => prev + 1);
-      const totalWorkSeconds = workMinutes * 60 + workSeconds;
+      const totalWorkSeconds = Math.floor(boardsPerRound * 7.5 * 60);
       setTimeLeft(totalWorkSeconds);
       endTimeRef.current = Date.now() + totalWorkSeconds * 1000;
     }
@@ -170,7 +169,7 @@ export default function TimerApp() {
       const interval = setInterval(tick, 100);
       return () => clearInterval(interval);
     }
-  }, [isRunning, status, currentRound, rounds, workMinutes, workSeconds, restMinutes, restSeconds]);
+  }, [isRunning, status, currentRound, rounds, boardsPerRound, restMinutes, restSeconds]);
 
 
   // Formatting
@@ -222,30 +221,16 @@ export default function TimerApp() {
 
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-2">
-                <Label>Play Duration</Label>
-                <div className="flex gap-2">
-                  <div className="flex-1">
-                    <Input
-                      type="number"
-                      min="0"
-                      placeholder="Min"
-                      value={workMinutes}
-                      onChange={(e) => setWorkMinutes(parseInt(e.target.value) || 0)}
-                    />
-                    <span className="text-xs text-muted-foreground">Min</span>
-                  </div>
-                  <div className="flex-1">
-                    <Input
-                      type="number"
-                      min="0"
-                      max="59"
-                      placeholder="Sec"
-                      value={workSeconds}
-                      onChange={(e) => setWorkSeconds(parseInt(e.target.value) || 0)}
-                    />
-                    <span className="text-xs text-muted-foreground">Sec</span>
-                  </div>
-                </div>
+                <Label>Boards per Round</Label>
+                <Input
+                  type="number"
+                  min="1"
+                  value={boardsPerRound}
+                  onChange={(e) => setBoardsPerRound(parseInt(e.target.value) || 1)}
+                />
+                <p className="text-xs text-muted-foreground">
+                  {boardsPerRound} boards × 7.5 min = {boardsPerRound * 7.5} min
+                </p>
               </div>
 
               <div className="space-y-2">
